@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Love ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 15s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* Title section */
+        .title-section {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .main-title {
+            font-size: 3.5em;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #ffd700;
+            font-style: italic;
+            animation: fadeIn 2s ease-in;
+        }
+
+        /* Love letter card */
+        .love-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 1.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,192,203,0.3) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .love-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Big heart centerpiece */
+        .big-heart {
+            text-align: center;
+            font-size: 120px;
+            color: #ff1744;
+            animation: heartbeat 1.5s infinite;
+            margin: 30px 0;
+            filter: drop-shadow(0 0 20px rgba(255,23,68,0.5));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            10%, 30% {
+                transform: scale(1.1);
+            }
+            20%, 40% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes coupleAnimation {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            25% {
+                transform: scale(1.1) rotate(-5deg);
+            }
+            50% {
+                transform: scale(1.15) rotate(0deg);
+            }
+            75% {
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+
+        /* Text content */
+        .love-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #333;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .love-text p {
+            margin-bottom: 20px;
+            animation: fadeInUp 2s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .love-text p:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .love-text p:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .love-text p:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        .highlight {
+            color: #ff1744;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Reasons section */
+        .reasons-section {
+            margin: 50px 0;
+            animation: fadeIn 3s ease-in;
+        }
+
+        .reasons-title {
+            text-align: center;
+            font-size: 2em;
+            color: #764ba2;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            animation: popIn 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .reason-card:nth-child(1) { animation-delay: 0.2s; }
+        .reason-card:nth-child(2) { animation-delay: 0.4s; }
+        .reason-card:nth-child(3) { animation-delay: 0.6s; }
+        .reason-card:nth-child(4) { animation-delay: 0.8s; }
+        .reason-card:nth-child(5) { animation-delay: 1s; }
+        .reason-card:nth-child(6) { animation-delay: 1.2s; }
+
+        .reason-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .reason-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .reason-text {
+            font-size: 1.1em;
+            color: #2d3436;
+            font-weight: 600;
+        }
+
+        /* Signature */
+        .signature {
+            text-align: right;
+            font-size: 2em;
+            color: #764ba2;
+            margin-top: 50px;
+            font-family: 'Brush Script MT', cursive;
+            animation: fadeInRight 2s ease-out 2s;
+            animation-fill-mode: both;
+        }
+
+        /* Interactive button */
+        .love-button {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff1744 0%, #f50057 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,23,68,0.4);
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,23,68,0.6);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.5s;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 30px;
+            width: 80%;
+            max-width: 600px;
+            text-align: center;
+            animation: zoomIn 0.5s;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal-heart {
+            font-size: 100px;
+            animation: heartbeat 1s infinite;
+        }
+
+        .modal-text {
+            font-size: 2em;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin: 20px 0;
+        }
+
+        .close {
+            color: #fff;
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close:hover {
+            color: #ff1744;
+            transform: scale(1.2);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            animation: sparkle 1s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.5) rotate(180deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .love-card {
+                padding: 40px 30px;
+            }
+            
+            .love-text {
+                font-size: 1.1em;
+            }
+            
+            .big-heart {
+                font-size: 80px;
+            }
+            
+            .reasons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <!-- Title Section -->
+        <div class="title-section">
+            <h1 class="main-title">To My Beloved Ali 👨‍❤️‍💋‍👩</h1>
+            <p class="subtitle">My Forever Love, My Best Friend, My Everything ✨</p>
+        </div>
+
+        <!-- Main Love Card -->
+        <div class="love-card">
+            <div class="love-content">
+                <div class="big-heart">❤️</div>
+                
+                <!-- Animated Couple Section -->
+                <div style="text-align: center; margin: 40px 0; animation: fadeIn 3s ease-in;">
+                    <div style="font-size: 80px; animation: coupleAnimation 3s infinite;">
+                        👩‍❤️‍👨
+                    </div>
+                    <p style="font-size: 1.8em; color: #ff1744; font-weight: bold; margin-top: 20px;">
+                        Asma 💕 Ali
+                    </p>
+                    <p style="font-size: 1.3em; color: #764ba2; font-style: italic;">
+                        Two hearts, One soul 💑
+                    </p>
+                </div>
+                
+                <div class="love-text">
+                    <p>My Dearest Ali, 💑</p>
+                    <p>Every day with you is a <span class="highlight">blessing</span> that fills my heart with endless joy. You are the reason I smile, the strength that lifts me up, and the love that completes me. 🥰</p>
+                    <p>In your arms, I've found my <span class="highlight">home</span> 🏡. In your eyes, I see my <span class="highlight">future</span> 🌅. And in your heart, I've discovered a love so pure and beautiful that words can never truly capture it.</p>
+                    <p>Thank you for being my partner 🤝, my confidant 💬, and my greatest adventure 🌍. Ali, I love you more than yesterday, but less than tomorrow. Together forever! 👫💕</p>
+                </div>
+
+                <!-- Reasons Section -->
+                <div class="reasons-section">
+                    <h2 class="reasons-title">Why I Love You</h2>
+                    <div class="reasons-grid">
+                        <div class="reason-card">
+                            <div class="reason-icon">😊</div>
+                            <div class="reason-text">Your beautiful smile brightens my darkest days</div>
+                        </div>
+                        <div class="reason-card">
+                            <div class="reason-icon">💪</div>
+                            <div class="reason-text">Your strength and support lift me higher</div>
+                        </div>
+                        <div class="reason-card">
+                            <div class="reason-icon">🌟</div>
+                            <div class="reason-text">You make every moment magical</div>
+                        </div>
+                        <div class="reason-card">
+                            <div class="reason-icon">🤗</div>
+                            <div class="reason-text">Your hugs feel like coming home</div>
+                        </div>
+                        <div class="reason-card">
+                            <div class="reason-icon">💫</div>
+                            <div class="reason-text">You believe in my dreams as much as yours</div>
+                        </div>
+                        <div class="reason-card">
+                            <div class="reason-icon">♾️</div>
+                            <div class="reason-text">Our love grows stronger every single day</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="signature">Forever Yours ♡</div>
+
+                <div class="love-button">
+                    <button class="btn" onclick="showLove()">Click for a Special Message 💕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="loveModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLove()">&times;</span>
+            <div class="modal-heart">💖</div>
+            <p class="modal-text">Ali, I Love You To The Moon And Back! 🌙</p>
+            <p class="modal-text">You Are My Everything! 👰‍♀️❤️🤵‍♂️</p>
+            <p class="modal-text">Forever & Always Together! 💑✨</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            const emojis = ['❤️', '💕', '💑', '👫', '💏', '👩‍❤️‍👨', '💖', '💗', '💝', '💘', '🥰', '😍'];
+            heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+        }
+
+        // Generate hearts periodically
+        setInterval(createHeart, 800);
+        for(let i = 0; i < 15; i++) {
+            setTimeout(createHeart, i * 500);
+        }
+
+        // Modal functions
+        function showLove() {
+            document.getElementById('loveModal').style.display = 'block';
+            createConfetti();
+        }
+
+        function closeLove() {
+            document.getElementById('loveModal').style.display = 'none';
+        }
+
+        // Create sparkle effect on mouse move
+        document.addEventListener('mousemove', function(e) {
+            if(Math.random() > 0.95) {
+                createSparkle(e.pageX, e.pageY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['❤️', '💕', '💖', '💗', '💝', '💘', '✨', '⭐', '🌟', '💑', '👫', '💏', '👩‍❤️‍👨', '🥰', '😍', '💞'];
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-50px';
+                    confetti.style.fontSize = '30px';
+                    confetti.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.zIndex = '9999';
+                    confetti.style.pointerEvents = 'none';
+                    document.body.appendChild(confetti);
+
+                    const duration = Math.random() * 3 + 2;
+                    const rotation = Math.random() * 360;
+                    
+                    confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight + 100}px) rotate(${rotation}deg)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    });
+
+                    setTimeout(() => confetti.remove(), duration * 1000);
+                }, i * 50);
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('loveModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
